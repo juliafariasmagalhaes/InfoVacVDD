@@ -1,0 +1,89 @@
+### 🧪 TESTES DA API INFOVAC
+### Use este arquivo no VS Code com a extensão "REST Client" (humao.rest-client)
+### Altere os IDs conforme sua base de dados
+
+@baseUrl = http://localhost:5000
+@ubsId = 1
+@vacinaId = 1
+@funcionarioId = 1
+
+### ============================================
+### 0) HEALTHCHECK
+### ============================================
+GET http://localhost:5000/
+Content-Type: application/json
+
+### ============================================
+### 1) UBS - LISTAR TODAS
+### ============================================
+GET http://localhost:5000/ubs
+Content-Type: application/json
+
+### ============================================
+### 2) UBS - BUSCAR POR ID
+### Substitua @ubsId se necessário
+### ============================================
+GET http://localhost:5000/ubs/1
+Content-Type: application/json
+
+### ============================================
+### 3) UBS - LISTAR VACINAS DESSA UBS
+### ============================================
+GET http://localhost:5000/ubs/1/vacinas
+Content-Type: application/json
+
+### ============================================
+### 4) VACINAS - ATUALIZAR STATUS
+### Atualiza a disponibilidade de uma vacina numa UBS
+### Gera registro no histórico automaticamente
+### Valores aceitos para novoStatus: disponivel | indisponivel | em_falta
+### ============================================
+PATCH http://localhost:5000/vacinas/ubs/1/vacinas/1
+Content-Type: application/json
+
+{
+  "novoStatus": "disponivel",
+  "funcionarioId": {{funcionarioId}}
+}
+
+### ============================================
+### 5) HISTÓRICO - LISTAR ATUALIZAÇÕES DA UBS
+### ============================================
+GET http://localhost:5000/historico/1
+Content-Type: application/json
+
+### ============================================
+### 6) ERROS COMUNS - UBS INEXISTENTE
+### ============================================
+GET {{baseUrl}}/ubs/999999
+Content-Type: application/json
+
+### ============================================
+### 7) ERROS COMUNS - ROTA INEXISTENTE
+### ============================================
+GET {{baseUrl}}/rota-inexistente
+Content-Type: application/json
+
+### ============================================
+### 8) ERROS COMUNS - FUNCIONÁRIO NÃO PERTENCE À UBS
+### Ajuste o funcionarioId para um que NÃO pertença à UBS indicada
+### ============================================
+PATCH {{baseUrl}}/vacinas/ubs/{{ubsId}}/vacinas/{{vacinaId}}
+Content-Type: application/json
+
+{
+  "novoStatus": "indisponivel",
+  "funcionarioId": 999999
+}
+
+### ============================================
+### 9) ERROS COMUNS - VACINA NÃO DISPONÍVEL NESSA UBS
+### Use um vacinaId inexistente na UBS
+### ============================================
+PATCH {{baseUrl}}/vacinas/ubs/{{ubsId}}/vacinas/999999
+Content-Type: application/json
+
+{
+  "novoStatus": "em_falta",
+  "funcionarioId": {{funcionarioId}}
+}

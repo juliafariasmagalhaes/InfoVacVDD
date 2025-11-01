@@ -1,0 +1,73 @@
+# ==============================
+# InfoVac - Exemplo de arquivo .env
+# Renomeie para ".env" e preencha os valores
+# ==============================
+
+# Porta do servidor HTTP
+PORT=5000
+
+# Ambiente (development | production)
+NODE_ENV=development
+
+# ==============================
+# MODO SIMPLES (UM ÚNICO BANCO)
+# Use UMA das opções abaixo (A ou B)
+# ==============================
+
+# Opção A) URL completa (Render, Neon, etc.)
+# DATABASE_URL=postgresql://USUARIO:SENHA@HOST:5432/NOME_DO_BANCO
+# DB_SSL=true
+
+# Opção B) Campos separados
+# DB_USER=USUARIO
+# DB_HOST=HOST
+# DB_NAME=NOME_DO_BANCO
+# DB_PASSWORD=SENHA
+# DB_PORT=5432
+# DB_SSL=true
+
+# Observações:
+# - Se for banco local (localhost), use DB_SSL=false
+# - Se usar DATABASE_URL, os campos DB_* são ignorados
+
+# =====================================================
+# MODO REPLICAÇÃO (MASTER + SLAVES) - OPCIONAL
+# Ative somente se possuir réplicas reais de leitura
+# =====================================================
+
+# Ativa replicação (true/false)
+# DB_REPLICATION=true
+
+# Master - use URL OU campos separados
+# DATABASE_URL_MASTER=postgresql://USER:PASS@HOST:5432/DB
+# DB_MASTER_SSL=true
+# DB_MASTER_USER=USUARIO
+# DB_MASTER_HOST=HOST
+# DB_MASTER_NAME=NOME_DO_BANCO
+# DB_MASTER_PASSWORD=SENHA
+# DB_MASTER_PORT=5432
+# DB_MASTER_SSL=true
+
+# Slave 1 - use URL OU campos separados
+# DATABASE_URL_SLAVE1=postgresql://USER:PASS@HOST:5432/DB
+# DB_SLAVE1_SSL=true
+# DB_SLAVE1_USER=USUARIO
+# DB_SLAVE1_HOST=HOST
+# DB_SLAVE1_NAME=NOME_DO_BANCO
+# DB_SLAVE1_PASSWORD=SENHA
+# DB_SLAVE1_PORT=5432
+# DB_SLAVE1_SSL=true
+
+# Slave 2 - use URL OU campos separados
+# DATABASE_URL_SLAVE2=postgresql://USER:PASS@HOST:5432/DB
+# DB_SLAVE2_SSL=true
+# DB_SLAVE2_USER=USUARIO
+# DB_SLAVE2_HOST=HOST
+# DB_SLAVE2_NAME=NOME_DO_BANCO
+# DB_SLAVE2_PASSWORD=SENHA
+# DB_SLAVE2_PORT=5432
+# DB_SLAVE2_SSL=true
+
+# Dicas:
+# - Defina *_SSL=true para provedores gerenciados (Render/Neon/AWS)
+# - Se algum host não suportar SSL, defina *_SSL=false apenas para ele
